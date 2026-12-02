@@ -14,6 +14,10 @@ public class Motor {
             throw new IllegalArgumentException("ID Tidak boleh negatif atau nol"); // langsung memberhentikan proses
         }
         this.id = id;
+
+        if (platNomor == null || platNomor.isBlank()) {
+            throw new IllegalArgumentException("Plat Nomor tidak boleh null atau kosong");
+        }
         this.platNomor = platNomor;
         this.merk = merk;
         this.tipe = tipe;

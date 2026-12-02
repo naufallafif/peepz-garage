@@ -12,12 +12,13 @@ public class Main {
         System.out.println("Kapasitas Mesin setelah diubah: " + motor.getKapasitasMesin());
 
         try {
-            Motor motor2 = new Motor(2, "B 5678 ABC", "Honda", "Matic", 2021, "Hitam", 125);
+            Motor motor2 = new Motor(2, "B 1234 ABC", "Honda", "Matic", 2021, "Hitam", 125);
+
+            System.out.println(motor2.getPlatNomor());
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
 
-        // testMotor(motor);
     }
 
     public static void testMotor(Motor motor) {
