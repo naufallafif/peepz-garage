@@ -1,5 +1,7 @@
 package com.garage.peepz.model;
 
+import java.time.Year;
+
 public class Motor {
     private int id;
     private String platNomor;
@@ -25,8 +27,19 @@ public class Motor {
         }
         this.merk = merk;
         this.tipe = tipe;
+
+        if (tahun <= 1900) {
+            throw new IllegalArgumentException("Tahun harus lebih dari 1900");
+        } else if (tahun > Year.now().getValue()) {
+            throw new IllegalArgumentException("Tahun tidak boleh lebih dari " + Year.now().getValue());
+        }
         this.tahun = tahun;
+
+        if (warna == null || warna.isBlank()) {
+            throw new IllegalArgumentException("Warna tidak boleh null atau kosong");
+        }
         this.warna = warna;
+
         this.setKapasitasMesin(kapasitasMesin); // Use setter to enforce validation
     }
 
