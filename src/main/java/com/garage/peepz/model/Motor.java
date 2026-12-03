@@ -19,6 +19,10 @@ public class Motor {
             throw new IllegalArgumentException("Plat Nomor tidak boleh null atau kosong");
         }
         this.platNomor = platNomor;
+
+        if (merk == null || merk.isBlank()) {
+            throw new IllegalArgumentException("Merk tidak boleh null atau kosong");
+        }
         this.merk = merk;
         this.tipe = tipe;
         this.tahun = tahun;
