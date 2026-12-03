@@ -5,7 +5,7 @@ import com.garage.peepz.model.Motor;
 public class Main {
     public static void main(String[] args) {
         Motor motor = new Motor(1, "B 1234 XYZ", "Yamaha", "Sport", 2020, "Merah", 150);
-        testMotor(motor);
+        // testMotor(motor);
 
         // ubahKapasitasMesin(motor, -15);
 
@@ -13,9 +13,10 @@ public class Main {
         // motor.getKapasitasMesin());
 
         try {
-            Motor motor2 = new Motor(2, "B 1234 ABC", null, "Matic", 2021, "Hitam", 125);
+            Motor motor2 = new Motor(2, "B 1234 ABC", "Vespa", "Matic", 2021, "Merah", 125);
 
-            System.out.println(motor2.getMerk());
+            testMotor(motor2);
+
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }

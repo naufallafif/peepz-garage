@@ -26,7 +26,12 @@ public class Motor {
         this.merk = merk;
         this.tipe = tipe;
         this.tahun = tahun;
+
+        if (warna == null || warna.isBlank()) {
+            throw new IllegalArgumentException("Warna tidak boleh null atau kosong");
+        }
         this.warna = warna;
+        
         this.setKapasitasMesin(kapasitasMesin); // Use setter to enforce validation
     }
 
