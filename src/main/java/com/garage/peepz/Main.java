@@ -7,14 +7,15 @@ public class Main {
         Motor motor = new Motor(1, "B 1234 XYZ", "Yamaha", "Sport", 2020, "Merah", 150);
         testMotor(motor);
 
-        ubahKapasitasMesin(motor, -15);
+        // ubahKapasitasMesin(motor, -15);
 
-        System.out.println("Kapasitas Mesin setelah diubah: " + motor.getKapasitasMesin());
+        // System.out.println("Kapasitas Mesin setelah diubah: " +
+        // motor.getKapasitasMesin());
 
         try {
-            Motor motor2 = new Motor(2, "B 1234 ABC", "Honda", "Matic", 2021, "Hitam", 125);
+            Motor motor2 = new Motor(2, "B 1234 ABC", null, "Matic", 2021, "Hitam", 125);
 
-            System.out.println(motor2.getPlatNomor());
+            System.out.println(motor2.getMerk());
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
