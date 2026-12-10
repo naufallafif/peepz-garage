@@ -7,13 +7,39 @@ public abstract class Vehicle {
     private int year;
 
     public Vehicle(int id, String brand, String model, int year) {
-        if (id <=0 ) {
-            throw new IllegalArgumentException("ID tidak boleh kurang dari 0");
-        }
         this.id = id;
         this.brand = brand;
         this.model = model;
         this.year = year;
     }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getBrand() {
+        return brand;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public int getYear() {
+        return year;
+    }
+
+    public void setBrand(String brand) {
+        this.brand = brand;
+    }
+
+    public void setModel(String model) {
+        this.model = model;
+    }
+
+    public void setYear(int year) {
+        this.year = year;
+    }
+    
 
 }
