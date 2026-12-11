@@ -5,7 +5,6 @@ public class Truck extends Vehicle {
 
     public Truck(int id, String brand, String model, int year, int loadCapacity) {
         super(id, brand, model, year);
-
         this.loadCapacity = loadCapacity;
 
     }
