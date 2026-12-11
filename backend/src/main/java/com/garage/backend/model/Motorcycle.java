@@ -7,9 +7,7 @@ public class Motorcycle extends Vehicle {
     public Motorcycle(int id, String brand, String model, int year, int engineCapacity) {
         super(id, brand, model, year);
 
-        if (engineCapacity <= 0) {
-            throw new IllegalArgumentException("Kapasitas Mesin harus lebih dari 0!");
-        }
+        validateEngineCapacity(engineCapacity);
         this.engineCapacity = engineCapacity;
     }
 
@@ -18,12 +16,15 @@ public class Motorcycle extends Vehicle {
     }
 
     public void setEngineCapacity(int engineCapacity) {
+        validateEngineCapacity(engineCapacity);
+        this.engineCapacity = engineCapacity;
+    }
 
-        if (engineCapacity <= 0) {
+    // DRY (DON'T REPEAT YOURSELF)
+    private void validateEngineCapacity(int capacity) {
+        if (capacity <= 0) {
             throw new IllegalArgumentException("Kapasitas Mesin harus lebih dari 0!");
         }
-
-        this.engineCapacity = engineCapacity;
     }
 
 }
