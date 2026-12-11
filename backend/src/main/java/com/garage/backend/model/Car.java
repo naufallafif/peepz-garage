@@ -6,11 +6,13 @@ public class Car extends Vehicle {
     public Car(int id, String brand, String model, int year, int numberOfDoors) {
         super(id, brand, model, year); // parent
 
-        if (numberOfDoors < 2) {
-            throw new IllegalArgumentException("Tidak ada Mobil dibawah 2 pintu");
-        } else if (numberOfDoors > 6) {
-            throw new IllegalArgumentException("Tidak ada Mobil diatas 6 pintu");
-        }
+        // if (numberOfDoors < 2) {
+        // throw new IllegalArgumentException("Tidak ada Mobil dibawah 2 pintu");
+        // } else if (numberOfDoors > 6) {
+        // throw new IllegalArgumentException("Tidak ada Mobil diatas 6 pintu");
+        // }
+
+        validateNumberOfDoors(numberOfDoors);
         this.numberOfDoors = numberOfDoors;
 
     }
@@ -20,12 +22,21 @@ public class Car extends Vehicle {
     }
 
     public void setNumberOfDoors(int numberOfDoors) {
-        if (numberOfDoors < 2) {
+        // if (numberOfDoors < 2) {
+        // throw new IllegalArgumentException("Tidak ada Mobil dibawah 2 pintu");
+        // } else if (numberOfDoors > 6) {
+        // throw new IllegalArgumentException("Tidak ada Mobil diatas 6 pintu");
+        // }
+        validateNumberOfDoors(numberOfDoors);
+        this.numberOfDoors = numberOfDoors;
+    }
+
+    private void validateNumberOfDoors(int number) {
+        if (number < 2) {
             throw new IllegalArgumentException("Tidak ada Mobil dibawah 2 pintu");
-        } else if (numberOfDoors > 6) {
+        } else if (number > 6) {
             throw new IllegalArgumentException("Tidak ada Mobil diatas 6 pintu");
         }
-        this.numberOfDoors = numberOfDoors;
     }
 
 }

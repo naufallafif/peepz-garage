@@ -5,9 +5,11 @@ public class Truck extends Vehicle {
 
     public Truck(int id, String brand, String model, int year, int loadCapacity) {
         super(id, brand, model, year);
-        if (loadCapacity <= 0) {
-            throw new IllegalArgumentException("Beban harus lebih dari 0kg !");
-        }
+        // if (loadCapacity <= 0) {
+        // throw new IllegalArgumentException("Beban harus lebih dari 0kg !");
+        // }
+
+        validateLoadCapacity(loadCapacity);
         this.loadCapacity = loadCapacity;
 
     }
@@ -17,10 +19,18 @@ public class Truck extends Vehicle {
     }
 
     public void setLoadCapacity(int loadCapacity) {
-        if (loadCapacity <= 0) {
+        // if (loadCapacity <= 0) {
+        // throw new IllegalArgumentException("Beban harus lebih dari 0kg !");
+        // }
+
+        validateLoadCapacity(loadCapacity);
+        this.loadCapacity = loadCapacity;
+    }
+
+    private void validateLoadCapacity(int load) {
+        if (load <= 0) {
             throw new IllegalArgumentException("Beban harus lebih dari 0kg !");
         }
-        this.loadCapacity = loadCapacity;
     }
 
 }
